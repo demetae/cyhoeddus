@@ -1,0 +1,51 @@
+﻿AKS check Id,CIS AKS Benchmark v2.1.0 ref,CIS profile,CIS assessment,Area,Audit check,Check kind,Data source
+AKS_0001,2.1.1,Level 1,Manual,Control plane logging,Control plane resource logs are routed to a log destination,DiagnosticSettings,az (further read calls)
+AKS_0002,3.1.1,Level 1,Automated,Worker node configuration files,Kubelet kubeconfig file permissions are 644 or more restrictive,NodeFile:kubeconfig-mode,On-node command (operator-run)
+AKS_0003,3.1.2,Level 1,Automated,Worker node configuration files,Kubelet kubeconfig file is owned by root:root,NodeFile:kubeconfig-owner,On-node command (operator-run)
+AKS_0004,3.1.3,Level 1,Automated,Worker node configuration files,azure.json file permissions are 644 or more restrictive,NodeFile:azurejson-mode,On-node command (operator-run)
+AKS_0005,3.1.4,Level 1,Automated,Worker node configuration files,azure.json file is owned by root:root,NodeFile:azurejson-owner,On-node command (operator-run)
+AKS_0006,3.2.1,Level 1,Automated,Kubelet,Kubelet anonymous authentication is disabled,Kubelet:AnonymousAuth,kubectl
+AKS_0007,3.2.2,Level 1,Automated,Kubelet,Kubelet authorisation mode is not AlwaysAllow,Kubelet:AuthorizationMode,kubectl
+AKS_0008,3.2.3,Level 1,Automated,Kubelet,Kubelet client certificate authority file is configured,Kubelet:ClientCaFile,kubectl
+AKS_0009,3.2.4,Level 1,Manual,Kubelet,Kubelet read-only port is disabled,Kubelet:ReadOnlyPort,kubectl
+AKS_0010,3.2.5,Level 1,Automated,Kubelet,Kubelet manages its iptables utility chains,Kubelet:IptablesChains,kubectl
+AKS_0011,3.2.6,Level 2,Automated,Kubelet,Kubelet event recording rate captures events appropriately,Kubelet:EventQps,kubectl
+AKS_0012,3.2.7,Level 2,Automated,Kubelet,Kubelet client certificate rotation is enabled,Kubelet:RotateCertificates,kubectl
+AKS_0013,3.2.8,Level 1,Automated,Kubelet,Kubelet serving certificate rotation is enabled,Kubelet:RotateServerCertificates,kubectl
+AKS_0014,4.1.1,Level 1,Manual,RBAC and service accounts,The cluster-admin role is bound only where required,ClusterAdmin,kubectl
+AKS_0015,4.1.2,Level 1,Manual,RBAC and service accounts,Read access to Secrets is limited to identities that need it,RbacGrant:Secrets,kubectl
+AKS_0016,4.1.3,Level 1,Manual,RBAC and service accounts,Wildcards are avoided in Roles and ClusterRoles,RbacWildcard,kubectl
+AKS_0017,4.1.4,Level 1,Manual,RBAC and service accounts,Permission to create pods is limited,RbacGrant:CreatePods,kubectl
+AKS_0018,4.1.5,Level 1,Automated,RBAC and service accounts,Default service accounts are not actively used,DefaultServiceAccount,kubectl
+AKS_0019,4.1.6,Level 1,Automated,RBAC and service accounts,Service account tokens are mounted only where needed,TokenMount,kubectl
+AKS_0020,4.1.7,Level 1,Manual,RBAC and service accounts,"Bind, escalate and impersonate permissions are limited",RbacGrant:BindEscalateImpersonate,kubectl
+AKS_0021,4.1.8,Level 1,Manual,RBAC and service accounts,Permission to create persistent storage is limited,RbacGrant:CreateStorage,kubectl
+AKS_0022,4.1.9,Level 1,Manual,RBAC and service accounts,Access to the nodes/proxy subresource is limited,RbacGrant:NodesProxy,kubectl
+AKS_0023,4.1.10,Level 1,Manual,RBAC and service accounts,Permission to approve certificate signing requests is limited,RbacGrant:CsrApproval,kubectl
+AKS_0024,4.1.11,Level 1,Manual,RBAC and service accounts,Permission to change admission webhook configurations is limited,RbacGrant:Webhooks,kubectl
+AKS_0025,4.1.12,Level 1,Manual,RBAC and service accounts,Permission to create service account tokens is limited,RbacGrant:TokenCreate,kubectl
+AKS_0026,4.2.1,Level 1,Automated,Pod security,Privileged containers are not admitted to workload namespaces,PodFlag:Privileged,kubectl
+AKS_0027,4.2.2,Level 1,Automated,Pod security,Pods sharing the host process ID namespace are not admitted,PodFlag:HostPID,kubectl
+AKS_0028,4.2.3,Level 1,Automated,Pod security,Pods sharing the host IPC namespace are not admitted,PodFlag:HostIPC,kubectl
+AKS_0029,4.2.4,Level 1,Automated,Pod security,Pods sharing the host network namespace are not admitted,PodFlag:HostNetwork,kubectl
+AKS_0030,4.2.5,Level 1,Automated,Pod security,Containers that allow privilege escalation are not admitted,PodFlag:PrivilegeEscalation,kubectl
+AKS_0031,4.3.1,Level 1,Manual,Network policy and CNI,Azure CNI Overlay is the cluster network model,CniOverlay,az aks show
+AKS_0032,4.3.2,Level 2,Automated,Network policy and CNI,Every workload namespace has NetworkPolicy objects,NetworkPolicyNamespaces,kubectl
+AKS_0033,4.4.1,Level 2,Automated,Secrets management,"Secrets are mounted as files, not exposed as environment variables",SecretEnv,kubectl
+AKS_0034,4.4.2,Level 2,Manual,Secrets management,Secrets are held in an external secret store,ExternalSecrets,kubectl
+AKS_0035,4.5.1,Level 1,Manual,General policies,Namespaces are used as administrative boundaries,NamespaceInventory,kubectl
+AKS_0036,4.5.2,Level 2,Manual,General policies,Pods and containers define a restrictive security context,SecurityContext,kubectl
+AKS_0037,4.5.3,Level 2,Automated,General policies,The default namespace is not used for workloads,DefaultNamespace,kubectl
+AKS_0038,5.1.1,Level 1,Manual,Image registry and scanning,Container images are scanned for vulnerabilities,ImageScanning,az (further read calls)
+AKS_0039,5.1.2,Level 1,Manual,Image registry and scanning,Access to Azure Container Registry is minimised and scoped,AcrAccess,az (further read calls)
+AKS_0040,5.1.3,Level 1,Manual,Image registry and scanning,The cluster has pull-only access to Azure Container Registry,AcrPull,az (further read calls)
+AKS_0041,5.1.4,Level 2,Manual,Image registry and scanning,Workloads are restricted to approved container registries,ApprovedRegistries,kubectl
+AKS_0042,5.2.1,Level 1,Manual,Workload identity,Workloads use dedicated service accounts,DedicatedServiceAccounts,kubectl
+AKS_0043,5.3.1,Level 1,Manual,Secrets encryption (KMS),Kubernetes Secrets are encrypted at rest with KMS,Kms,az aks show
+AKS_0044,5.4.1,Level 1,Automated,Cluster networking,Access to the control plane endpoint is restricted,ApiEndpoint,az aks show
+AKS_0045,5.4.2,Level 2,Automated,Cluster networking,The cluster is private and its public API server name is disabled,PrivateCluster,az aks show
+AKS_0046,5.4.3,Level 1,Automated,Cluster networking,Node pools do not assign public IP addresses to nodes,PrivateNodes,az aks show
+AKS_0047,5.4.4,Level 1,Automated,Cluster networking,A network policy engine is enabled,NetworkPolicyEngine,az aks show
+AKS_0048,5.4.5,Level 2,Manual,Cluster networking,Externally exposed workloads use HTTPS with valid certificates,ExternalTls,kubectl
+AKS_0049,5.5.1,Level 2,Manual,Authentication and authorisation,Microsoft Entra ID identities are used with Kubernetes RBAC,EntraRbac,az aks show
+AKS_0050,5.5.2,Level 2,Manual,Authentication and authorisation,Microsoft Entra ID authorisation is used for the Kubernetes API,EntraAuthz,az aks show
